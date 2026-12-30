@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.capital.fr/votre-retraite/pension-revalorisee-en-2027-les-pensions-des-retraites-seront-indexees-assure-jean-philippe-tanguy-1532452")
+	params.Set("query", "https://www.capital.fr/immobilier/leasing-immobilier-fonctionnement-cout-reel-et-risques-si-la-banque-dit-non-1532783")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/capital/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

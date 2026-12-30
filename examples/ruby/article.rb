@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/capital/article")
-uri.query = URI.encode_www_form('query' => 'https://www.capital.fr/votre-retraite/pension-revalorisee-en-2027-les-pensions-des-retraites-seront-indexees-assure-jean-philippe-tanguy-1532452')
+uri.query = URI.encode_www_form('query' => 'https://www.capital.fr/immobilier/leasing-immobilier-fonctionnement-cout-reel-et-risques-si-la-banque-dit-non-1532783')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

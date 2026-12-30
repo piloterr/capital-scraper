@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.capital.fr/votre-retraite/pension-revalorisee-en-2027-les-pensions-des-retraites-seront-indexees-assure-jean-philippe-tanguy-1532452',
+    'query' => 'https://www.capital.fr/immobilier/leasing-immobilier-fonctionnement-cout-reel-et-risques-si-la-banque-dit-non-1532783',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/capital/article?' . $params);

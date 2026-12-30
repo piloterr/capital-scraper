@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Capital Scraper API by Piloterr – scrape Capital data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=capital-scraper"><img src="images/banner.png" alt="Capital Scraper API by Piloterr – scrape Capital data as JSON" width="100%"></a>
 </p>
 
 # Capital Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=capital-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Capital Scraper API** lets you extract public data from Capital as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Capital Article API** — Read one Capital story: headline, byline, timestamps, and paragraphs.
-- **Capital Search API** — List Capital stories from the front page or a keyword.
+- **Capital Article API** — Get a Capital.fr article from its URL: headline, authors, dates, section, image and body paragraphs, for French business news research.
+- **Capital Search API** — Search Capital.fr by keyword, or list the links of its home or section pages.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Capital Article API](#capital-article-api) | `/v2/capital/article` | 100 | Read one Capital story |
-| [Capital Search API](#capital-search-api) | `/v2/capital/search` | 100 | List Capital stories from the front page or a keyword. |
+| [Capital Article API](#capital-article-api) | `/v2/capital/article` | 100 | Get a Capital.fr article from its URL |
+| [Capital Search API](#capital-search-api) | `/v2/capital/search` | 100 | Search Capital.fr by keyword, or list the links of its home or section pages. Returns French business article titles, URLs and images. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=capital-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Capital Article API
 
-Read one Capital story: headline, byline, timestamps, and paragraphs.
+Get a Capital.fr article from its URL: headline, authors, dates, section, image and body paragraphs, for French business news research.
 
 `GET | POST https://api.piloterr.com/v2/capital/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Capital story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Capital article URL. |
+| `query` | string | ✅ | URL of one article on capital.fr, or its path starting with a slash. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/capital/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.capital.fr/votre-retraite/pension-revalorisee-en-2027-les-pensions-des-retraites-seront-indexees-assure-jean-philippe-tanguy-1532452",
+        "query": "https://www.capital.fr/immobilier/leasing-immobilier-fonctionnement-cout-reel-et-risques-si-la-banque-dit-non-1532783",
     },
     timeout=120,
 )
@@ -88,12 +88,13 @@ type CapitalArticle = {
   section?: string;
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.capital.fr/votre-retraite/pension-revalorisee-en-2027-les-pensions-des-retraites-seront-indexees-assure-jean-philippe-tanguy-1532452",
+  "query": "https://www.capital.fr/immobilier/leasing-immobilier-fonctionnement-cout-reel-et-risques-si-la-banque-dit-non-1532783",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/capital/article?${params}`, {
@@ -114,7 +115,7 @@ POST https://api.piloterr.com/v2/capital/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.capital.fr/votre-retraite/pension-revalorisee-en-2027-les-pensions-des-retraites-seront-indexees-assure-jean-philippe-tanguy-1532452"}
+{"query": "https://www.capital.fr/immobilier/leasing-immobilier-fonctionnement-cout-reel-et-risques-si-la-banque-dit-non-1532783"}
 ```
 </details>
 
@@ -124,19 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.capital.fr/votre-retraite/pension-revalorisee-en-2027-les-pensions-des-retraites-seront-indexees-assure-jean-philippe-tanguy-…",
-  "title": "Pension revalorisée en 2027 ? «Les pensions des retraités seront indexées», assure Jean-Philippe Tanguy",
+  "url": "https://www.capital.fr/immobilier/leasing-immobilier-fonctionnement-cout-reel-et-risques-si-la-banque-dit-non-1532783",
+  "title": "Leasing immobilier : fonctionnement, coût réel et risques si la banque dit non",
   "authors": [
     "example"
   ],
-  "section": "Votre retraite",
-  "image_url": "https://www.capital.fr/imgre/fit/~1~cap~2026~12~06~07ba1926-1ef3-4523-bcf2-36ec7a6e241a.png/600x600/focusPoint/1356%2C518/pension-revalor…",
+  "section": "Immobilier",
+  "image_url": "https://www.capital.fr/imgre/fit/~1~cap~2026~12~18~e359d323-4fca-49a3-8edf-9494f5de5924.jpg/600x600/focusPoint/1386%2C806/leasing-immobil…",
   "paragraphs": [
-    "Dans le cadre du budget 2027, le député de de la Somme Jean-Philippe Tanguy (RN) a réaffirmé la position favorable de son parti sur l'ind…",
-    "C'est l'un des sujets au coeur des discussion autour du budget 2027. Invité de l'émission Le Grand Jury diffusée sur RTL et Public Sénat …"
+    "Une période d'essai en cours, un apport insuffisant ou un crédit à la consommation non soldé peuvent compromettre un achat immobilier. Le…",
+    "Trouver le logement idéal, mais ne pas pouvoir l'acheter faute de financement. C'est la mésaventure que connaissent certains ménages dont…"
   ],
-  "description": "Dans le cadre du budget 2027, le député de de la Somme Jean-Philippe Tanguy (RN) a réaffirmé la position favorable de son parti sur l'ind…",
-  "published_at": "2026-12-06T14:46:07+00:00"
+  "updated_at": "2026-12-21T05:45:00+00:00",
+  "description": "Une période d'essai en cours, un apport insuffisant ou un crédit à la consommation non soldé peuvent compromettre un achat immobilier. Le…",
+  "published_at": "2026-12-21T05:45:00+00:00"
 }
 ```
 
@@ -144,18 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | Article URL that was read. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names credited on the article. |
+| `section` | string | Section the article is filed under. |
+| `image_url` | string | Address of the main image. |
+| `paragraphs` | string[] | Body text in French, one string per paragraph. |
+| `updated_at` | string | Last update time, ISO 8601 with offset. |
+| `description` | string | Standfirst summarising the article. |
+| `published_at` | string | Publication time, ISO 8601 with offset. |
 
 ## Capital Search API
 
-List Capital stories from the front page or a keyword.
+Search Capital.fr by keyword, or list the links of its home or section pages. Returns French business article titles, URLs and images.
 
 `GET | POST https://api.piloterr.com/v2/capital/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -163,8 +166,8 @@ List Capital stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Capital URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A keyword for the capital.fr search, or the URL of a capital.fr page. Empty lists the home page. |
+| `page` | number | — | Page of 20 links for the home page or a page URL, starting at 1. No effect on a keyword search. |
 
 ### Python example
 
@@ -177,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/capital/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.capital.fr",
+        "query": "bourse",
     },
     timeout=120,
 )
@@ -200,13 +203,13 @@ type CapitalSearch = {
     next?: unknown;
     page?: number;
     per_page?: number;
-    total_pages?: number;
-    total_results?: number;
+    total_pages?: unknown;
+    total_results?: unknown;
   };
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.capital.fr",
+  "query": "bourse",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/capital/search?${params}`, {
@@ -227,7 +230,7 @@ POST https://api.piloterr.com/v2/capital/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.capital.fr"}
+{"query": "bourse"}
 ```
 </details>
 
@@ -239,17 +242,22 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.capital.fr/votre-retraite/pension-revalorisee-en-2027-les-pensions-des-retraites-seront-indexees-assure-jean-philippe-tanguy-…",
-      "title": "Pension revalorisée en 2027 ? «Les pensions des retraités seront indexées», assure Jean-Philippe Tanguy",
-      "image_url": "https://www.capital.fr/imgre/fit/~1~cap~2026~12~06~07ba1926-1ef3-4523-bcf2-36ec7a6e241a.png/600x600/focusPoint/1356%2C518/pension-revalor…"
+      "url": "https://www.capital.fr/entreprises-marches/essilorluxottica-historiquement-bon-marche-en-bourse-faut-il-investir-sur-laction-du-n1-de-lop…",
+      "title": "EssilorLuxottica EssilorLuxottica historiquement bon marché en Bourse ? Faut-il investir sur l’action du n°1 de l’optique ?",
+      "image_url": "https://www.capital.fr/imgre/fit/~1~cap~2026~12~15~56a1bbe3-ef36-4e68-821c-8ff77a1d4270.jpg/425x283/quality/63/crop-from/center/focus-poi…"
+    },
+    {
+      "url": "https://www.capital.fr/entreprises-marches/total-du-potentiel-en-bourse-apres-un-coup-de-maitre-dans-lenergie-solaire-en-allemagne-1532682",
+      "title": "TotalEnergies Total : du potentiel en Bourse après un coup de maître dans l’énergie solaire en Allemagne ?",
+      "image_url": "https://www.capital.fr/imgre/fit/~1~cap~2026~12~15~7b592a38-9456-4518-b226-b4f72678d79b.jpeg/425x283/quality/63/crop-from/center/focus-po…"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 20,
-    "total_pages": 2,
-    "total_results": 40
+    "per_page": 40,
+    "total_pages": null,
+    "total_results": null
   }
 }
 ```
@@ -258,16 +266,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Article links: title, url and image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
 | `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (links returned), total_results, total_pages (both null for a keyword search) and next (null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | integer |  |
-| `pagination.total_results` | integer |  |
+| `pagination.total_pages` | null |  |
+| `pagination.total_results` | null |  |
 
 ## Code examples in other languages
 
@@ -296,7 +304,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Capital plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Capital plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=capital-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -312,7 +320,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/capital/article` **100**, `/v2/capital/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/capital/article` **100**, `/v2/capital/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=capital-scraper) for plans.
 
 ### What data does the Capital API return?
 
@@ -355,20 +363,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=capital-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=capital-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=capital-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=capital-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Capital is a trademark of its respective owner. This repository is not affiliated with or endorsed by Capital. Examples are released under the MIT license.</sub>
